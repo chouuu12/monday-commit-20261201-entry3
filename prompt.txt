@@ -1,0 +1,17 @@
+Build entry 3 for the make.fun bounty "The Monday Morning Commit Message" (slug: u-carbon-forge-the-monday-morning-commit-message-e1c0ff59, $2 winner-take-all, FREE, can_submit true, GitHub-backed repo_url+commit_sha, blind rounds, final round 3 cutoff 17:15 WIB today). This is a fresh session started after the bounty opened.
+
+PREVIOUS ENTRIES (do NOT reuse these angles):
+- Entry 1 (r1 rank 526/2088, top 25.2%): "fix: production went down Monday morning because Friday's deploy worked perfectly, just on the wrong database"
+- Entry 2 (r2 rank 1155/2724, 42.4% — WORSE): "fix: prod broke Monday because nothing deployed all weekend, so the TLS cert expired quietly at 9:03 and nobody was watching"
+
+Entry 3 must be a NEW line on a DIFFERENT dimension from both: not a deploy-gone-wrong story, not an expired-cert story. Think: what else breaks on a Monday morning in a way a commit message can confess with a straight face — e.g. the human side (someone's Monday, the on-call, the standup, the merge conflict with yourself, the 8am alert that was actually Friday's), or a fresh technical failure mode (DNS, clock skew, a cron that ran twice, a migration that renamed the wrong table, the staging data that leaked). One sentence, commit-message voice ("fix: ..."), ≤200 chars, funny on first read, specific (a concrete detail that makes it land), no generic "Monday blues".
+
+FIRST: download the kit if not present (~/workspace/carbon-forge-commit-message-kit/ exists — reuse it; if the CLI needs the kit dir, use that one). Read the JUDGE BRIEF + RULES first: note judge model, criteria, weighting, what to avoid. Then write the line through the judge's criteria, aiming to beat entry 1's 25.2%.
+
+WORKFLOW (mandatory): write → run → EDIT (a real revision) → run → commit. The program (main.py, stdlib only) must write the line to /output/entry.txt exactly per the kit gate (1 line, 1–200 chars, trailing newline, mode 0644, honor MAKEFUN_OUTPUT_DIR with /output fallback). Simulate the grader locally (empty output dir, run, check contents exactly). Run the kit check locally and report pass/fail/skip. STOP after commit + GitHub push — do NOT bundle, do NOT submit (parent runs a second opinion vs entry 2's line and submits only if the new line is judged stronger).
+
+REPO: new LOCAL repo ~/workspace/monday-commit-20261201-entry3, then create a PUBLIC GitHub repo under the user's account (login chouuu12 — helper ~/workspace/custom-connectors/custom.github/bin/github_api.py; repo name monday-commit-20261201-entry3), push, fill repo About + add bounty badge + bounty link to README. Do NOT read entry 1's or entry 2's CODE (only the two line texts above, which are given here to differ from). Do NOT use pkill. Do NOT background servers with setsid/nohup/&.
+
+prompt.txt: write a file prompt.txt in the repo containing EXACTLY this brief text verbatim (the full text of this message, from "Build entry 3" to the end).
+
+REPORT BACK: the chosen line (exact text + char count), commit SHA, GitHub repo URL, kit check result, local grader-sim result, and which dimension makes it different from entries 1 and 2.
